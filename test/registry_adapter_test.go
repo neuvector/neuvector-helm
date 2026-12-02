@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	appsv1 "k8s.io/api/apps/v1"
+	corev1 "k8s.io/api/core/v1"
 )
 
 func TestRegistryAdapter(t *testing.T) {
@@ -39,6 +40,7 @@ func TestRegistryAdapterDeployment(t *testing.T) {
 		expectedStrategyType   appsv1.DeploymentStrategyType
 		expectedMaxSurge       string
 		expectedMaxUnavailable string
+		expectedEnvs           []corev1.EnvVar
 	}{
 		{
 			name:                   "defaults",
@@ -69,6 +71,29 @@ func TestRegistryAdapterDeployment(t *testing.T) {
 			expectedStrategyType:   appsv1.RollingUpdateDeploymentStrategyType,
 			expectedMaxSurge:       "1",
 			expectedMaxUnavailable: "0",
+		},
+		{
+			name: "custom env",
+			values: map[string]string{
+				"cve.adapter.env[0].name":  "TEST_ENV_1",
+				"cve.adapter.env[0].value": "custom_val_1",
+				"cve.adapter.env[1].name":  "TEST_ENV_2",
+				"cve.adapter.env[1].value": "custom_val_2",
+			},
+			expectedReplicas:       1,
+			expectedStrategyType:   appsv1.RollingUpdateDeploymentStrategyType,
+			expectedMaxSurge:       "1",
+			expectedMaxUnavailable: "0",
+			expectedEnvs: []corev1.EnvVar{
+				{
+					Name:  "TEST_ENV_1",
+					Value: "custom_val_1",
+				},
+				{
+					Name:  "TEST_ENV_2",
+					Value: "custom_val_2",
+				},
+			},
 		},
 	}
 
@@ -103,6 +128,13 @@ func TestRegistryAdapterDeployment(t *testing.T) {
 			require.NotNil(t, deploy.Spec.Strategy.RollingUpdate.MaxUnavailable)
 			assert.Equal(t, c.expectedMaxSurge, deploy.Spec.Strategy.RollingUpdate.MaxSurge.String())
 			assert.Equal(t, c.expectedMaxUnavailable, deploy.Spec.Strategy.RollingUpdate.MaxUnavailable.String())
+
+			if len(c.expectedEnvs) > 0 {
+				require.NotEmpty(t, deploy.Spec.Template.Spec.Containers)
+				for _, expected := range c.expectedEnvs {
+					assert.Contains(t, deploy.Spec.Template.Spec.Containers[0].Env, expected)
+				}
+			}
 		})
 	}
 }
