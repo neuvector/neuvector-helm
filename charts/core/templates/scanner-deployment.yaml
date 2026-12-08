@@ -133,7 +133,7 @@ spec:
       {{- if or .Values.internal.certmanager.enabled .Values.cve.scanner.internal.certificate.secret }}
         - name: internal-cert
           secret:
-            secretName: {{ .Values.cve.scanner.internal.certificate.secret }}
+            secretName: {{ .Values.cve.scanner.internal.certificate.secret | default .Values.internal.certmanager.secretname }}
       {{- else if and .Values.internal.autoRotateCert (not $pre540) }}
         - name: internal-cert-dir
           emptyDir:
