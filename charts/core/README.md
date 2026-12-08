@@ -52,7 +52,7 @@ Parameter | Description | Default | Notes
 `bootstrapPassword` | Set password for admin user account if present | `false` | Random password generated if aws billing is enabled
 `autoGenerateCert` | Automatically generate certificate or not | `true` |
 `internal.certmanager.enabled` | cert-manager is installed for the internal certificates | `false` |
-`internal.certmanager.secretname` | Name of the secret to be used for the internal certificates | `neuvector-internal` |
+`internal.certmanager.secretname` | Name of the secret to be used for the internal certificates. Used by every component unless its own `*.internal.certificate.secret` is set | `neuvector-internal` |
 `internal.autoGenerateCert` | Automatically generate internal certificate or not | `true` |
 `internal.autoRotateCert` | Automatically rotate internal certificate or not | `false` |
 `defaultValidityPeriod` | The default validity period used for certs automatically generated (days) | `365` |
