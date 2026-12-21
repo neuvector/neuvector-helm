@@ -100,6 +100,8 @@ Parameter | Description | Default | Notes
 `controller.azureFileShare.enabled` | If true, enable the usage of an existing or statically provisioned Azure File Share | `false` |
 `controller.azureFileShare.secretName` | The name of the secret containing the Azure file share storage account name and key | `nil` |
 `controller.azureFileShare.shareName` | The name of the Azure file share to use | `nil` |
+`controller.volumes` | Additional volumes for controller deployment | `nil` | see examples in [values.yaml](values.yaml)
+`controller.volumeMounts` | Additional volumeMounts for controller deployment | `nil` | see examples in [values.yaml](values.yaml)
 `controller.apisvc.ctrlServerPort` | Controller REST API service port | `10443` |
 `controller.apisvc.type` | Controller REST API service type | `nil` |
 `controller.apisvc.nodePort` | Controller REST API service NodePort number | `nil` |
