@@ -159,6 +159,8 @@ controller:
     enabled: false
     secretName:
     shareName:
+  volumes:
+  volumeMounts:
   certificate:
     secret: ""
     keyFile: tls.key
